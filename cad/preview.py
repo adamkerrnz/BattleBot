@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Render PNG previews of each STL and an exploded assembly (python3 cad/preview.py)."""
+"""Render a PNG contact sheet of every printable part (python3 cad/preview.py).
+
+The assembly_*.png images were rendered from stl/reference/assembly_reference.stl
+in a WebGL viewer; open that STL (or the .glb) in any 3D viewer for the full bot."""
 import os, sys, math
 import numpy as np
 import trimesh
@@ -52,44 +55,7 @@ def parts_sheet(path):
     fig.savefig(path)
     plt.close(fig)
 
-def assembly(path, explode=0.0, elev=22, azim=-55, title=""):
-    P = g
-    items = []
-    items.append((tm(g.chassis()), COL["chassis"]))
-    items.append((tm(g.lid_cab().translate((0, 0, g.top_frame_cab + explode * 1.0))), COL["lid_cab"]))
-    items.append((tm(g.lid_bonnet().translate((0, 0, g.top_frame_bonnet + explode * 1.0))), COL["lid_bonnet"]))
-    items.append((tm(g.roof_rack().translate((0, 0, g.cab_top + explode * 2.0))), COL["roof_rack"]))
-    items.append((tm(g.drum_core().rotate((0, 90, 0)).translate((P.pulley_x0, P.drum_y, P.drum_z + explode * 0.0))
-                     .translate((0, explode * 0.6, 0))), COL["drum_core"]))
-    for s in (-1, 1):
-        x0 = s * P.wheel_x0 if s > 0 else -P.wheel_x0 - P.wheel_w
-        hub = g.wheel_hub().rotate((0, 90 if s > 0 else -90, 0))
-        hub = hub.translate((s * (P.wheel_x0 + (0 if s > 0 else 0)) + (0 if s > 0 else 0), P.wheel_y, P.axle_z))
-        items.append((tm(hub.translate((s * explode * 0.5, 0, 0))), COL["wheel_hub_x2"]))
-        ty = g.tyre().rotate((0, 90 if s > 0 else -90, 0)).translate((s * (P.wheel_x0 + 0.8), P.wheel_y, P.axle_z))
-        items.append((tm(ty.translate((s * explode * 0.8, 0, 0))), COL["tyre_x2"]))
-    sp = g.spare_wheel().rotate((-90, 0, 0)).translate((P.spare_x, P.rear_y - 4.6 + 0.0, P.spare_z))
-    items.append((tm(sp.translate((0, -explode * 0.6, 0))), COL["spare_wheel"]))
-    for s in (-1, 1):
-        hp = g.bullbar_hoop().translate((27.0, 9.0, 0))            # back to fork-face coords (Y, Z, out)
-        hp = hp.rotate((90, 0, 90)) if s > 0 else hp.rotate((90, 0, 90)).mirror((1, 0, 0))
-        hp = hp.translate((s * (P.fork_in + P.fork_t + explode * 0.4), 0, 0))
-        items.append((tm(hp), COL["bullbar_hoop_x2"]))
-    fig = plt.figure(figsize=(9, 7), dpi=120)
-    ax = fig.add_subplot(111, projection="3d")
-    for m, c in items:
-        draw(ax, m, c)
-    frame(ax, [m for m, _ in items], elev, azim)
-    if title:
-        ax.set_title(title, fontsize=11)
-    fig.tight_layout()
-    fig.savefig(path)
-    plt.close(fig)
-
 if __name__ == "__main__":
     os.makedirs(g.PREV_DIR, exist_ok=True)
     parts_sheet(os.path.join(g.PREV_DIR, "parts.png"))
-    assembly(os.path.join(g.PREV_DIR, "assembly.png"), 0, title="Seventy8: printed parts assembled")
-    assembly(os.path.join(g.PREV_DIR, "assembly_exploded.png"), 14, title="Exploded")
-    assembly(os.path.join(g.PREV_DIR, "assembly_rear.png"), 0, elev=20, azim=125, title="Rear 3/4")
     print("previews written to", g.PREV_DIR)
