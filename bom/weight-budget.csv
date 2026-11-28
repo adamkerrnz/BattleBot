@@ -1,0 +1,13 @@
+item,category,estimate_g,actual_g,notes
+"Chassis, forks and lids",chassis,38,,TPU 95A unibody
+"Drum assembly (core, teeth, shaft, bearings)",weapon,18,,PA-CF/PETG core + 2x hardened steel teeth + MR63 bearings
+"Weapon motor, 1806 2300KV",weapon,18,,
+Pulleys and belt,weapon,3,,12 mm to 10 mm pulleys + 2 mm PU round belt
+"Drive motors, N20 6V 600rpm x2",drive,20,,
+"Wheels x2, 35 mm mud-terrain",drive,9,,TPU tyre on PETG hub
+Malenki Nano,electronics,3,,Receiver + 2 brushed ESCs
+Weapon ESC 12-20A BLHeli_S/AM32,electronics,4,,Bidirectional
+2S 300mAh LiPo,electronics,19,,45C+
+"Switch, LED and wiring",electronics,5,,
+Fasteners and heat-set inserts,hardware,6,,
+"Prado details (roof rack, spare wheel, bullbar hoops, snorkel)",styling,4,,First to drop if overweight
