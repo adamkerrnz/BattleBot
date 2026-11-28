@@ -14,6 +14,7 @@ A 150 g antweight combat robot: a 2WD vertical drum spinner styled as a 1993 J78
 ## Repo layout
 
 - [`docs/design-spec.md`](docs/design-spec.md): full design spec (rules, styling, layout, weapon, electronics, printing, build and test)
+- [`render/index.html`](render/index.html): interactive three.js 3D concept render (open in a browser; loads three.js from a CDN)
 - [`bom/weight-budget.csv`](bom/weight-budget.csv): weight budget; fill in `actual_g` as parts arrive
 
 ## Status
