@@ -1,13 +1,22 @@
 item,category,estimate_g,actual_g,notes
-"Chassis, forks and lids",chassis,38,,TPU 95A unibody
-"Drum assembly (core, teeth, shaft, bearings)",weapon,18,,PA-CF/PETG core + 2x hardened steel teeth + MR63 bearings
-"Weapon motor, 1806 2300KV",weapon,18,,
-Pulleys and belt,weapon,3,,12 mm to 10 mm pulleys + 2 mm PU round belt
+Chassis tub (floor included),printed,31.0,,TPU 95A; 31-34 g depending on slicer fill
+Cab lid,printed,3.5,,TPU 95A or PETG
+Bonnet lid,printed,2.8,,TPU 95A or PETG
+Drum core,printed,9.8,,PA-CF or PETG 100%
+Motor pulley,printed,0.7,,
+Wheel hubs x2,printed,4.6,,PETG
+Tyres x2,printed,6.0,,TPU 95A
+Roof rack,printed,0.7,,First to drop if overweight
+Spare wheel plug,printed,1.6,,
+Bullbar hoops x2,printed,1.1,,
+Teeth x2 (3x4x28 mm steel),weapon,5.3,,Hardened
+Shaft 3 mm x 48 mm,weapon,2.7,,
+MR63 bearings x2,weapon,0.6,,
+Round PU belt 2 mm,weapon,0.4,,~85 mm cut length
+"Weapon motor, 1806",weapon,18,,Check mounting pattern
 "Drive motors, N20 6V 600rpm x2",drive,20,,
-"Wheels x2, 35 mm mud-terrain",drive,9,,TPU tyre on PETG hub
-Malenki Nano,electronics,3,,Receiver + 2 brushed ESCs
-Weapon ESC 12-20A BLHeli_S/AM32,electronics,4,,Bidirectional
-2S 300mAh LiPo,electronics,19,,45C+
+Malenki Nano,electronics,3,,
+Weapon ESC,electronics,4,,Right front guard
+2S 300mAh LiPo,electronics,19,,
 "Switch, LED and wiring",electronics,5,,
-Fasteners and heat-set inserts,hardware,6,,
-"Prado details (roof rack, spare wheel, bullbar hoops, snorkel)",styling,4,,First to drop if overweight
+Fasteners and heat-set inserts,hardware,6,,16 inserts + M2/M1.6 screws

@@ -74,9 +74,9 @@ h2{font:700 32px/1.05 "Barlow Condensed",sans-serif;margin:34px 0 12px}
 
 <main class="band"><div class="wrap">
   <div class="specs">
-    <div><b>147 g</b><span>Estimated mass, 3 g under limit</span></div>
+    <div><b>~146 g</b><span>Estimated mass, about 4 g under the limit</span></div>
     <div><b>100 × 98 × 30</b><span>Footprint and height, mm</span></div>
-    <div><b>~2.4 J</b><span>Drum energy at 18,000 rpm</span></div>
+    <div><b>~2.2 J</b><span>Drum energy at 18,000 rpm</span></div>
     <div><b>1.35 m/s</b><span>Top speed on 35 mm tyres</span></div>
     <div><b>2S</b><span>300 mAh LiPo runs everything</span></div>
   </div>
@@ -84,7 +84,7 @@ h2{font:700 32px/1.05 "Barlow Condensed",sans-serif;margin:34px 0 12px}
   <h2>Every Prado detail has a job</h2>
   <ul class="feat" id="feat"></ul>
 
-  <p class="foot">Concept render built from the design spec in <a href="https://github.com/adamkerrnz/BattleBot">adamkerrnz/BattleBot</a>. Proportions follow the spec dimensions; small details are simplified. No manufacturer badges are modelled.</p>
+  <p class="foot">Concept render built from the design spec in <a href="https://github.com/adamkerrnz/BattleBot">adamkerrnz/BattleBot</a>. Proportions follow the CAD in <code>cad/generate.py</code>; small details are simplified. Printable STLs are in the repo's <code>stl/</code> folder. No manufacturer badges are modelled.</p>
 </div></main>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
@@ -149,7 +149,7 @@ function tube(pts,r,m){const c=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.V
 box(78,12,52,mat.black,0,8.5,-24);
 box(98,12,20,mat.black,0,8.5,12);
 box(78,18,52,mat.green,0,23.5,-24);
-box(98,13.5,20,mat.green,0,21.25,12);
+box(98,15,20,mat.green,0,22,12);
 box(80,1,54,mat.core,0,2.4,-24);                                  // bottom lid
 box(70,3.6,0.6,mat.glass,0,30.4,2.35);                            // windscreen
 [[-41,-35.5],[-28,-22.5],[-16,-10.5],[-5,-1]].forEach(([a,b])=>{   // 5-door side glass
@@ -161,7 +161,7 @@ box(70,3.6,0.6,mat.glass,0,30.4,2.35);                            // windscreen
 [-1,1].forEach(s=>{box(13,7.5,0.6,mat.trim,s*34,22.5,22.3);box(10.5,5.5,0.8,mat.lamp,s*34,22.5,22.5);box(5,2.4,0.8,mat.amber,s*34,16.8,22.4)});
 [24.5,26.5].forEach(y=>box(30,0.8,0.7,mat.trim,0,y,22.35));
 // bonnet bulge line
-box(40,0.6,18,mat.green,0,28.3,12);
+box(40,0.6,18,mat.green,0,29.8,12);
 // flare lips either side of each rear wheel, kept below the tyre tops so it still runs inverted
 const flareMat=M(0x151716,{roughness:0.7,side:THREE.DoubleSide});flareMat.color.convertSRGBToLinear();
 [[0.12,0.95],[Math.PI-1.07,0.95]].forEach(([st,len])=>{const g=new THREE.CylinderGeometry(19.5,19.5,11,24,1,true,st,len);
@@ -179,26 +179,23 @@ function wheel(s){
 wheel(-1);wheel(1);
 // forks styled as bullbar uprights, with tube hoops
 [-1,1].forEach(s=>{
-  box(6,24,30,mat.black,s*22,16,35);
-  box(6,2,30,mat.trim,s*22,3.2,35);                               // skid
-  tube([[s*26,28,23],[s*26,31.5,33],[s*26,29,45],[s*26,20,50.5],[s*26,8,50]],1.5,mat.trim);
+  box(5,25.4,28,mat.black,s*21.5,15.2,32);
+  box(5,2,28,mat.trim,s*21.5,3.2,32);                             // skid
+  tube([[s*25.6,24,27],[s*25.6,30,31],[s*25.6,30,39],[s*25.6,25.5,44.5],[s*25.6,17,47.5],[s*25.6,9.5,46],[s*25.6,8,42.5]],1.5,mat.trim);
 });
 // drum: printed core, two steel teeth, shaft
-const drum=new THREE.Group();drum.position.set(0,16-AX,35);bot.add(drum);
-const core=add(new THREE.CylinderGeometry(11,11,34,40),mat.core,0,0,0,drum);core.rotation.z=Math.PI/2;
-[-1,1].forEach(s=>{const ring=add(new THREE.CylinderGeometry(11.3,11.3,1.2,40),mat.trim,s*15.5,0,0,drum);ring.rotation.z=Math.PI/2});
-[1,-1].forEach(s=>{const t=add(new THREE.BoxGeometry(34,4,3.2),mat.steel,0,s*11.6,0,drum);t.rotation.x=0;
-  const w=add(new THREE.BoxGeometry(34,1.2,1.4),mat.steel,0,s*13.3,s*1.2,drum)});
-const shaft=add(new THREE.CylinderGeometry(1.5,1.5,52,16),mat.steel,0,16,35);shaft.rotation.z=Math.PI/2;
-// belt drive on left fork's outer face
-const pulA=add(new THREE.CylinderGeometry(5,5,2.4,24),mat.steel,26.2,16,35);pulA.rotation.z=Math.PI/2;
-const pulB=add(new THREE.CylinderGeometry(6,6,2.4,24),mat.steel,26.2,20.5,25);pulB.rotation.z=Math.PI/2;
-{const P=[];for(let i=0;i<32;i++){const a=i/32*Math.PI*2;P.push([35+Math.cos(a)*5.6,16+Math.sin(a)*5.6]);P.push([25+Math.cos(a)*6.6,20.5+Math.sin(a)*6.6])}
+const drum=new THREE.Group();drum.position.set(0,16-AX,36.5);bot.add(drum);
+const core=add(new THREE.CylinderGeometry(11,11,28,40),mat.core,-3,0,0,drum);core.rotation.z=Math.PI/2;
+const dp=add(new THREE.CylinderGeometry(6.8,6.8,4,32),mat.core,13,0,0,drum);dp.rotation.z=Math.PI/2;
+[1,-1].forEach(s=>{add(new THREE.BoxGeometry(28,4,3),mat.steel,-3,s*11,0,drum)});
+const shaft=add(new THREE.CylinderGeometry(1.5,1.5,48,16),mat.steel,0,16,36.5);shaft.rotation.z=Math.PI/2;
+// internal round belt: drum's left-end pulley back through the bulkhead slot to the motor pulley
+{const P=[];for(let i=0;i<32;i++){const a=i/32*Math.PI*2;P.push([36.5+Math.cos(a)*5.9,16+Math.sin(a)*5.9]);P.push([8+Math.cos(a)*6.9,16+Math.sin(a)*6.9])}
  P.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const lo=[],hi=[];
  for(const p of P){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)}
  for(const p of P.slice().reverse()){while(hi.length>1&&cr(hi[hi.length-2],hi[hi.length-1],p)<=0)hi.pop();hi.push(p)}
  const hull=lo.slice(0,-1).concat(hi.slice(0,-1));
- const curve=new THREE.CatmullRomCurve3(hull.map(p=>new THREE.Vector3(27.8,p[1]-AX,p[0])),true);
+ const curve=new THREE.CatmullRomCurve3(hull.map(p=>new THREE.Vector3(13,p[1]-AX,p[0])),true);
  const belt=new THREE.Mesh(new THREE.TubeGeometry(curve,96,0.9,8,true),mat.belt);belt.castShadow=true;bot.add(belt)}
 // roof rack
 [-1,1].forEach(s=>box(1.4,1.3,42,mat.trim,s*33,33.15,-26));
@@ -208,19 +205,19 @@ const pulB=add(new THREE.CylinderGeometry(6,6,2.4,24),mat.steel,26.2,20.5,25);pu
 tube([[-49.8,16,16],[-49.8,26,15],[-47.5,30.5,8],[-41.5,33,0.5],[-40,33.6,-3]],1.9,mat.trim);
 const ledTip=add(new THREE.SphereGeometry(2.6,20,14),mat.led,-40,33.4,-3.5);
 // rear: spare wheel cover, ladder, tail lights, plate
-const spare=new THREE.Group();spare.position.set(15,19-AX,-52.2);bot.add(spare);
+const spare=new THREE.Group();spare.position.set(18,14.5-AX,-52.2);bot.add(spare);
 {const t=add(new THREE.CylinderGeometry(11,11,4.4,36),mat.tyre,0,0,0,spare);t.rotation.x=Math.PI/2;
  const c=add(new THREE.CylinderGeometry(8.6,8.6,4.8,36),mat.green,0,0,0,spare);c.rotation.x=Math.PI/2;
  const r=add(new THREE.TorusGeometry(8.6,0.5,8,36),mat.trim,0,0,-2.4,spare)}
-[-28,-21].forEach(x=>box(0.9,22,0.9,mat.trim,x,20,-50.9));
-for(let y=11;y<=29;y+=3.6)box(7.5,0.7,0.7,mat.trim,-24.5,y,-50.9);
+[-28,-21].forEach(x=>box(0.9,17,0.9,mat.trim,x,20.5,-50.9));
+for(let y=13;y<=28.5;y+=3.6)box(7.5,0.7,0.7,mat.trim,-24.5,y,-50.9);
 [-1,1].forEach(s=>box(4,8,0.7,mat.red,s*35.5,21,-50.4));
 {const cv=document.createElement('canvas');cv.width=512;cv.height=150;const x=cv.getContext('2d');
  x.fillStyle='#f3f1ea';x.fillRect(0,0,512,150);x.strokeStyle='#111';x.lineWidth=10;x.strokeRect(5,5,502,140);
  x.fillStyle='#111';x.font='bold 104px Arial Narrow, Arial, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('SEVENTY8',256,80);
  const tex=new THREE.CanvasTexture(cv);tex.encoding=THREE.sRGBEncoding;tex.anisotropy=4;
  const pl=new THREE.Mesh(new THREE.PlaneGeometry(22,6.4),new THREE.MeshStandardMaterial({map:tex,roughness:0.5}));
- pl.position.set(-2,7.5-AX,-50.35);pl.rotation.y=Math.PI;bot.add(pl)}
+ pl.position.set(-7,7.4-AX,-50.35);pl.rotation.y=Math.PI;bot.add(pl)}
 
 // views
 const views={front:[150,95,185],side:[250,45,0.01],rear:[-130,85,-200],top:[0.01,300,40]};
